@@ -1,0 +1,27 @@
+{
+  "name": "rex-web",
+  "version": "0.5.2",
+  "description": "Static mobile-first web terminal client for Rex",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || ^22.12.0 || >=24.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "check": "svelte-check --tsconfig ./tsconfig.json && tsc --noEmit",
+    "test": "tsx --test tests/*.test.ts",
+    "release": "npm run build && node scripts/release.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^22.20.8",
+    "svelte": "^5.63.0",
+    "svelte-check": "^4.8.2",
+    "tsx": "^4.23.16",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.6"
+  }
+}
