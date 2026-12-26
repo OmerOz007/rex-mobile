@@ -2,6 +2,10 @@
 
 An unofficial, static mobile web client for Rex. Open a private URL on a phone, attach to an already-running terminal over same-origin WebSockets, keep typing into the same process, and return to your desktop without restarting the shell.
 
+| Compose a command | Scroll through history | On a phone |
+| :---: | :---: | :---: |
+| <img src="assets/regular.png" alt="Terminal with npm run build drafted in Compose" height="440"> | <img src="assets/scrolling.png" alt="Floating red TrackPoint pulled upward to scroll through earlier output" height="440"> | <img src="assets/real-ss.jpeg" alt="Rex Web on a phone with the floating keyboard open" height="440"> |
+
 Built with Svelte 5 and TypeScript (no custom backend, no `@xterm/xterm`/Canvas/WASM, no service worker, no app-managed browser storage).
 
 ## Requirements
@@ -99,4 +103,6 @@ Run `npm run check`, `npm test`, and `npm run build` before submitting changes. 
 
 ## License
 
-License pending selection; no license has been granted yet.
+Rex Web, including its source code and design documentation, is licensed under the [GNU General Public License, version 3 only](./LICENSE) (`GPL-3.0-only`). Third-party components retain their own licenses; see `THIRD-PARTY-NOTICES.md` in the static release.
+
+If you distribute the built client, including by serving its JavaScript to others, provide recipients with the corresponding source under the GPL. For a web release, offer the matching source archive from `npm run release` alongside the static build at no additional charge.

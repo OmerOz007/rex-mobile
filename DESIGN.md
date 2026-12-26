@@ -1,5 +1,7 @@
 # Rex Web — Design
 
+This design document is part of Rex Web and is licensed under [GPL-3.0-only](./LICENSE).
+
 ## Scope and architecture
 
 Rex Web is a static **Svelte 5 + TypeScript** single-page client built with Vite and scoped CSS for attaching to an already-running Rex terminal from a mobile browser and returning to a desktop client without restarting or breaking terminal dimensions.

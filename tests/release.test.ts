@@ -46,6 +46,9 @@ function createFixtureRepo(): string {
   writeFile(dir, 'svelte.config.js', 'export default {};\n');
   writeFile(dir, 'tsconfig.json', '{}');
   writeFile(dir, 'vite.config.ts', 'export default {};\n');
+  writeFile(dir, 'assets/real-ss.jpeg', 'phone');
+  writeFile(dir, 'assets/regular.png', 'regular');
+  writeFile(dir, 'assets/scrolling.png', 'scrolling');
   writeFile(dir, 'public/icon-192.png', 'png192');
   writeFile(dir, 'public/icon-512.png', 'png512');
   writeFile(dir, 'public/manifest.json', '{}');
@@ -82,6 +85,7 @@ describe('release packaging', () => {
     try {
       writeFile(dir, '.env', 'SECRET=1');
       writeFile(dir, '.git/config', '[core]');
+      writeFile(dir, 'assets/unpublished.png', 'private');
       writeFile(dir, 'public/private-notes.txt', 'secret');
       writeFile(dir, 'public/assets/private.js', 'secret');
       writeFile(dir, 'scripts/scratch.sh', 'echo nope');
@@ -96,6 +100,11 @@ describe('release packaging', () => {
       assert.ok(srcFiles.includes('README.md'));
       assert.ok(srcFiles.includes('DESIGN.md'));
       assert.ok(srcFiles.includes('SECURITY.md'));
+      assert.deepEqual(srcFiles.filter((file) => file.startsWith('assets/')), [
+        'assets/real-ss.jpeg',
+        'assets/regular.png',
+        'assets/scrolling.png',
+      ]);
       assert.ok(srcFiles.includes('public/manifest.json'));
       assert.ok(srcFiles.includes('scripts/release.mjs'));
       assert.ok(srcFiles.includes('scripts/release.d.mts'));
